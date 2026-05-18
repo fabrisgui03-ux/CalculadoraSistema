@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCM / IBPT / CEST – Estado de São Paulo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0d1117;
+    --surface:   #161c26;
+    --surface2:  #1d2535;
+    --border:    #2a3347;
+    --accent:    #00d4a0;
+    --accent2:   #0077ff;
+    --accent3:   #ff6b35;
+    --text:      #e8edf5;
+    --muted:     #7a8aa0;
+    --danger:    #ff4d6d;
+    --header-bg: #0f2a24;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% -10%, rgba(0,212,160,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 90% 80%, rgba(0,119,255,.07) 0%, transparent 55%);
+  }
+
+  /* ── HEADER ─────────────────────────────────────── */
+  header {
+    background: linear-gradient(135deg, #0f2a24 0%, #0d1f3c 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+  }
+  .logo-badge {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 14px;
+    display: grid; place-items: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 20px; color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(0,212,160,.35);
+  }
+  .header-text h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800;
+    letter-spacing: -.3px;
+    background: linear-gradient(90deg, var(--accent), #7af7d8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header-text p {
+    font-size: 11px; color: var(--muted); margin-top: 2px;
+    letter-spacing: .5px; text-transform: uppercase;
+  }
+  .sp-flag {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; color: var(--muted); letter-spacing: .5px;
+  }
+  .sp-flag svg { width: 36px; height: 24px; border-radius: 4px; }
+
+  /* ── MAIN WRAPPER ─────────────────────────────── */
+  main { max-width: 1200px; margin: 0 auto; padding: 36px 24px 0; }
+
+  /* ── SECTION TITLES ───────────────────────────── */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 18px;
+  }
+  .section-title::before {
+    content: '';
+    display: block; width: 4px; height: 18px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+  }
+
+  /* ── CARD ─────────────────────────────────────── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  /* ── TABLE ────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead tr {
+    background: linear-gradient(90deg, #0a3d2e 0%, #0d2448 100%);
+  }
+  thead th {
+    padding: 14px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--accent);
+    text-align: center;
+    text-transform: uppercase; letter-spacing: 1px;
+    border-bottom: 2px solid var(--accent);
+    white-space: nowrap;
+  }
+  thead th:first-child { text-align: left; }
+  thead th:nth-child(2) { text-align: left; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+  tbody tr:hover { background: var(--surface2); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,.02); }
+  tbody tr:nth-child(even):hover { background: var(--surface2); }
+
+  td {
+    padding: 13px 16px;
+    text-align: center;
+    color: var(--text);
+  }
+  td:first-child { text-align: left; font-family: 'DM Mono', monospace; color: var(--accent); font-size: 12px; }
+  td:nth-child(2) { text-align: left; color: #c8d6e8; }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px; font-weight: 500;
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-fed { background: rgba(0,119,255,.15); color: #60aaff; border: 1px solid rgba(0,119,255,.3); }
+  .badge-est { background: rgba(0,212,160,.12); color: var(--accent); border: 1px solid rgba(0,212,160,.25); }
+  .badge-mun { background: rgba(255,107,53,.12); color: #ff9e77; border: 1px solid rgba(255,107,53,.25); }
+  .badge-cest { background: rgba(122,138,160,.12); color: var(--muted); border: 1px solid rgba(122,138,160,.2); font-size: 11px; }
+
+  /* ── SEARCH BAR ───────────────────────────────── */
+  .search-row {
+    display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+  }
+  .search-row input {
+    flex: 1; min-width: 200px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 16px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .search-row input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,160,.12);
+  }
+  .search-row input::placeholder { color: var(--muted); }
+
+  /* ── CALCULATOR ──────────────────────────────── */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    padding: 24px;
+  }
+  .calc-group { display: flex; flex-direction: column; gap: 6px; }
+  .calc-group label {
+    font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .8px;
+  }
+  .calc-group input, .calc-group select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    width: 100%;
+  }
+  .calc-group input:focus, .calc-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,160,.12);
+  }
+  .calc-group select option { background: var(--surface2); }
+
+  .btn-calc {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--accent), #00b386);
+    border: none; border-radius: 10px;
+    padding: 13px 28px;
+    color: #001a12;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .3px;
+    transition: transform .15s, box-shadow .15s, filter .15s;
+    box-shadow: 0 4px 18px rgba(0,212,160,.3);
+    white-space: nowrap;
+  }
+  .btn-calc:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,212,160,.45); filter: brightness(1.05); }
+  .btn-calc:active { transform: translateY(0); }
+
+  /* ── RESULT ──────────────────────────────────── */
+  #resultado {
+    display: none;
+    margin: 0 24px 24px;
+    background: linear-gradient(135deg, rgba(0,212,160,.06), rgba(0,119,255,.06));
+    border: 1px solid rgba(0,212,160,.25);
+    border-radius: 14px;
+    padding: 20px 22px;
+    animation: fadeSlide .3s ease;
+  }
+  @keyframes fadeSlide {
+    from { opacity:0; transform: translateY(-8px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .result-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;
+  }
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .result-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .result-item .ri-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 4px; }
+  .result-item .ri-value { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+  .ri-green { color: var(--accent); }
+  .ri-blue  { color: #60aaff; }
+  .ri-orange{ color: #ff9e77; }
+  .ri-white { color: var(--text); }
+  .ri-red   { color: #ff6b8a; }
+
+  .result-breakdown {
+    margin-top: 14px;
+    font-size: 12px; color: var(--muted); line-height: 1.8;
+    border-top: 1px solid var(--border); padding-top: 12px;
+  }
+  .result-breakdown span { color: var(--text); }
+
+  #erro {
+    display: none;
+    margin: 0 24px 24px;
+    background: rgba(255,77,109,.08);
+    border: 1px solid rgba(255,77,109,.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: var(--danger);
+    font-size: 13px;
+  }
+
+  /* ── FOOTER INFO ─────────────────────────────── */
+  .info-strip {
+    margin-top: 10px;
+    padding: 16px 20px;
+    background: rgba(0,119,255,.05);
+    border: 1px solid rgba(0,119,255,.15);
+    border-radius: 12px;
+    font-size: 12px; color: var(--muted); line-height: 1.7;
+  }
+  .info-strip strong { color: #60aaff; }
+
+  /* ── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 640px) {
+    header { padding: 20px 18px; }
+    main { padding: 24px 14px 0; }
+    .calc-grid { padding: 16px; }
+    #resultado { margin: 0 16px 16px; }
+    #erro { margin: 0 16px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">SP</div>
+  <div class="header-text">
+    <h1>NCM · IBPT · CEST — Estado de São Paulo</h1>
+    <p>Tabela de alíquotas • ICMS-SP • Carga tributária federal, estadual e municipal</p>
+  </div>
+  <div class="sp-flag">
+    <!-- SVG simplificado da bandeira de SP -->
+    <svg viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg">
+      <rect width="36" height="24" fill="#fff"/>
+      <rect width="36" height="6" y="9" fill="#000"/>
+      <rect width="36" height="3" y="0" fill="#000"/>
+      <rect width="36" height="3" y="21" fill="#000"/>
+      <circle cx="10" cy="12" r="4" fill="#fff" stroke="#000" stroke-width=".5"/>
+      <text x="10" y="14.5" text-anchor="middle" font-size="4" font-weight="bold" fill="#000">SP</text>
+    </svg>
+    <span>SEFAZ · SP</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- TABELA DE PRODUTOS -->
+  <div class="section-title">Tabela de Produtos — NCM</div>
+
+  <div class="search-row">
+    <input type="text" id="busca" placeholder="🔍  Buscar por NCM, descrição ou CEST…" oninput="filtrarTabela()">
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>NCM</th>
+            <th>Descrição</th>
+            <th>CEST</th>
+            <th>Federal (IPI/PIS/COFINS)</th>
+            <th>Estadual (ICMS-SP)</th>
+            <th>Municipal (ISS)</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CALCULADORA -->
+  <div class="section-title">Calcular Preço com Impostos</div>
+
+  <div class="card">
+    <div class="calc-grid">
+      <div class="calc-group">
+        <label>NCM / Produto</label>
+        <select id="sel-ncm" onchange="preencherNCM()">
+          <option value="">— Selecione o NCM —</option>
+        </select>
+      </div>
+      <div class="calc-group">
+        <label>Custo (R$)</label>
+        <input type="number" id="custo" placeholder="Ex.: 100,00" min="0" step="0.01">
+      </div>
+      <div class="calc-group">
+        <label>Margem de Lucro (%)</label>
+        <input type="number" id="margem" placeholder="Ex.: 30" min="0" max="999" step="0.1">
+      </div>
+      <div class="calc-group" style="justify-content:flex-end">
+        <label>&nbsp;</label>
+        <button class="btn-calc" onclick="calcular()">Calcular ▶</button>
+      </div>
+    </div>
+
+    <div id="erro"></div>
+    <div id="resultado"></div>
+  </div>
+
+  <!-- INFO -->
+  <div class="info-strip">
+    <strong>Fontes:</strong> IBPT (Instit. Brasileiro de Planejamento Tributário) · SEFAZ-SP · Tabela CEST (Conv. ICMS 92/2015) ·
+    Alíquotas ICMS-SP conforme Decreto nº 45.490/2000 e atualizações. <br>
+    <strong>Atenção:</strong> alíquotas sujeitas a alterações. Consulte sempre o portal <strong>sefaz.sp.gov.br</strong> para dados oficiais.
+  </div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════════
+//  DADOS — NCM · CEST · Alíquotas SP
+// ═══════════════════════════════════════════════
+const produtos = [
+  // Alimentícios básicos
+  { ncm:'10063021', desc:'Arroz (beneficiado)',                  cest:'17.004.00', fed:4.0,  est:12.0, mun:2.0 },
+  { ncm:'11010010', desc:'Farinha de trigo',                     cest:'17.006.00', fed:5.0,  est:12.0, mun:2.0 },
+  { ncm:'15071100', desc:'Óleo de soja bruto',                   cest:'17.020.00', fed:6.0,  est:12.0, mun:2.0 },
+  { ncm:'15079900', desc:'Óleo de soja refinado',                cest:'17.021.00', fed:6.25, est:12.0, mun:2.0 },
+  { ncm:'16010000', desc:'Embutidos (Salsicha, Linguiça)',        cest:'17.047.00', fed:8.0,  est:12.0, mun:2.0 },
+  { ncm:'16025000', desc:'Carne bovina industrializada',         cest:'17.048.00', fed:7.5,  est:12.0, mun:2.0 },
+  { ncm:'17019900', desc:'Açúcar refinado',                      cest:'17.005.00', fed:5.5,  est:12.0, mun:2.0 },
+  { ncm:'19011000', desc:'Preparações para alimentação infantil',cest:'17.066.00', fed:5.0,  est:12.0, mun:2.0 },
+  { ncm:'19059090', desc:'Pães industrializados',                cest:'17.062.00', fed:5.0,  est:12.0, mun:2.0 },
+  { ncm:'20081990', desc:'Amendoim preparado/torrado',           cest:'17.072.00', fed:5.5,  est:12.0, mun:2.0 },
+  { ncm:'21011110', desc:'Extratos, essências de café',          cest:'17.030.00', fed:6.0,  est:12.0, mun:2.0 },
+  { ncm:'21069090', desc:'Molhos e temperos',                    cest:'17.031.00', fed:6.5,  est:12.0, mun:2.0 },
+  // Bebidas
+  { ncm:'22021000', desc:'Refrigerantes',                        cest:'03.007.00', fed:10.0, est:18.0, mun:2.0 },
+  { ncm:'22030000', desc:'Cervejas de malte',                    cest:'03.008.00', fed:11.0, est:18.0, mun:2.0 },
+  { ncm:'22041000', desc:'Vinhos espumantes',                    cest:'03.001.00', fed:9.0,  est:25.0, mun:2.0 },
+  { ncm:'22060000', desc:'Sidras e outras bebidas fermentadas',  cest:'03.002.00', fed:8.0,  est:18.0, mun:2.0 },
+  { ncm:'22071000', desc:'Álcool etílico (96% vol)',             cest:'03.010.00', fed:6.0,  est:18.0, mun:2.0 },
+  { ncm:'22089900', desc:'Uísque e bebidas destiladas',          cest:'03.003.00', fed:15.0, est:25.0, mun:2.0 },
+  // Laticínios
+  { ncm:'04011000', desc:'Leite integral (até 1% gordura)',      cest:'17.009.00', fed:3.0,  est:12.0, mun:2.0 },
+  { ncm:'04022110', desc:'Leite em pó',                          cest:'17.012.00', fed:7.0,  est:12.0, mun:2.0 },
+  { ncm:'04051000', desc:'Manteiga',                             cest:'17.011.00', fed:6.0,  est:12.0, mun:2.0 },
+  { ncm:'04061000', desc:'Queijo fresco',                        cest:'17.013.00', fed:6.5,  est:12.0, mun:2.0 },
+  // Higiene & Limpeza
+  { ncm:'33051000', desc:'Xampu',                                cest:'20.014.00', fed:7.5,  est:18.0, mun:2.0 },
+  { ncm:'33061000', desc:'Dentifrícios (creme dental)',          cest:'20.016.00', fed:7.0,  est:18.0, mun:2.0 },
+  { ncm:'33071000', desc:'Desodorantes',                         cest:'20.017.00', fed:7.5,  est:18.0, mun:2.0 },
+  { ncm:'34011190', desc:'Sabão em barras',                      cest:'20.031.00', fed:6.5,  est:18.0, mun:2.0 },
+  { ncm:'34022000', desc:'Detergente líquido',                   cest:'20.032.00', fed:6.0,  est:18.0, mun:2.0 },
+  // Combustíveis (alíquotas de referência SP)
+  { ncm:'27101259', desc:'Gasolina automotiva',                  cest:'06.002.00', fed:6.5,  est:25.0, mun:2.0 },
+  { ncm:'27101921', desc:'Óleo diesel',                          cest:'06.003.00', fed:5.0,  est:12.0, mun:2.0 },
+  // Cigarros / Tabaco
+  { ncm:'24022000', desc:'Cigarros',                             cest:'04.001.00', fed:35.0, est:25.0, mun:2.0 },
+  // Medicamentos (referência)
+  { ncm:'30049099', desc:'Medicamentos (uso humano, genérico)',  cest:'13.007.00', fed:9.25, est:12.0, mun:2.0 },
+  // Eletrônicos
+  { ncm:'85176290', desc:'Celulares e smartphones',              cest:'21.068.00', fed:12.0, est:12.0, mun:2.0 },
+  { ncm:'84713012', desc:'Computadores portáteis (notebook)',    cest:'21.057.00', fed:10.0, est:12.0, mun:2.0 },
+  { ncm:'85271300', desc:'Aparelhos de radiodifusão (rádio)',    cest:'21.028.00', fed:10.0, est:12.0, mun:2.0 },
+  // Vestuário
+  { ncm:'61099000', desc:'Camisetas de malha',                   cest:'',          fed:12.0, est:12.0, mun:2.0 },
+  { ncm:'64029900', desc:'Calçados (sola borracha/plástico)',    cest:'',          fed:14.0, est:12.0, mun:2.0 },
+  // Papelaria
+  { ncm:'48202000', desc:'Cadernos escolares',                   cest:'',          fed:6.5,  est:12.0, mun:2.0 },
+  // Construção civil
+  { ncm:'73089000', desc:'Estruturas metálicas p/ construção',   cest:'10.001.00', fed:7.0,  est:12.0, mun:2.0 },
+  { ncm:'69101000', desc:'Pias e lavatórios de porcelana',       cest:'10.006.00', fed:6.5,  est:12.0, mun:2.0 },
+  // Autopeças
+  { ncm:'87082990', desc:'Peças p/ veículos (freios/embreagem)', cest:'01.012.00', fed:8.0,  est:12.0, mun:2.0 },
+  { ncm:'40111000', desc:'Pneus novos (automóveis)',             cest:'01.001.00', fed:9.0,  est:12.0, mun:2.0 },
+  // Agropecuária
+  { ncm:'31010000', desc:'Adubos e fertilizantes orgânicos',     cest:'26.001.00', fed:0.0,  est:0.0,  mun:2.0 },
+  { ncm:'38089400', desc:'Desinfetantes / Germicidas',           cest:'26.004.00', fed:6.0,  est:18.0, mun:2.0 },
+];
+
+// ═══════════════════════════════════════════════
+//  RENDERIZAR TABELA
+// ═══════════════════════════════════════════════
+function renderTabela(lista) {
+  const body = document.getElementById('tabela-body');
+  body.innerHTML = lista.map(p => `
+    <tr>
+      <td>${p.ncm}</td>
+      <td>${p.desc}</td>
+      <td><span class="badge badge-cest">${p.cest || '—'}</span></td>
+      <td><span class="badge badge-fed">${p.fed}%</span></td>
+      <td><span class="badge badge-est">${p.est}%</span></td>
+      <td><span class="badge badge-mun">${p.mun}%</span></td>
+    </tr>
+  `).join('');
+}
+
+function filtrarTabela() {
+  const q = document.getElementById('busca').value.toLowerCase();
+  renderTabela(q ? produtos.filter(p =>
+    p.ncm.includes(q) || p.desc.toLowerCase().includes(q) || p.cest.includes(q)
+  ) : produtos);
+}
+
+// ═══════════════════════════════════════════════
+//  POPULAR SELECT
+// ═══════════════════════════════════════════════
+function popularSelect() {
+  const sel = document.getElementById('sel-ncm');
+  produtos.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.ncm;
+    opt.textContent = `${p.ncm} — ${p.desc}`;
+    sel.appendChild(opt);
+  });
+}
+
+function preencherNCM() {}
+
+// ═══════════════════════════════════════════════
+//  CALCULAR
+// ═══════════════════════════════════════════════
+function calcular() {
+  const ncmVal  = document.getElementById('sel-ncm').value;
+  const custoV  = parseFloat(document.getElementById('custo').value);
+  const margemV = parseFloat(document.getElementById('margem').value);
+  const errDiv  = document.getElementById('erro');
+  const resDiv  = document.getElementById('resultado');
+
+  errDiv.style.display = 'none';
+  resDiv.style.display = 'none';
+
+  if (!ncmVal) { errDiv.textContent = '⚠ Selecione um NCM.'; errDiv.style.display='block'; return; }
+  if (isNaN(custoV) || custoV <= 0) { errDiv.textContent = '⚠ Informe um custo válido (> 0).'; errDiv.style.display='block'; return; }
+  if (isNaN(margemV) || margemV < 0) { errDiv.textContent = '⚠ Informe uma margem válida (≥ 0).'; errDiv.style.display='block'; return; }
+
+  const prod = produtos.find(p => p.ncm === ncmVal);
+  const totalIbpt = prod.fed + prod.est + prod.mun;
+
+  // Preço base com margem
+  const precoBase = custoV * (1 + margemV / 100);
+
+  // Impostos sobre preço base
+  const valorFed = precoBase * (prod.fed / 100);
+  const valorEst = precoBase * (prod.est / 100);
+  const valorMun = precoBase * (prod.mun / 100);
+  const totalImp = valorFed + valorEst + valorMun;
+  const precoFinal = precoBase + totalImp;
+
+  const fmt = v => v.toLocaleString('pt-BR',{ style:'currency', currency:'BRL' });
+  const fmtP = v => v.toFixed(2).replace('.',',') + '%';
+
+  resDiv.innerHTML = `
+    <div class="result-title">📊 Resultado do Cálculo — ${prod.desc} (NCM ${prod.ncm})</div>
+    <div class="result-grid">
+      <div class="result-item">
+        <div class="ri-label">Custo</div>
+        <div class="ri-value ri-white">${fmt(custoV)}</div>
+      </div>
+      <div class="result-item">
+        <div class="ri-label">Preço c/ Margem (${fmtP(margemV)})</div>
+        <div class="ri-value ri-white">${fmt(precoBase)}</div>
+      </div>
+      <div class="result-item">
+        <div class="ri-label">Federal (IPI/PIS/COFINS)</div>
+        <div class="ri-value ri-blue">${fmt(valorFed)}</div>
+      </div>
+      <div class="result-item">
+        <div class="ri-label">Estadual (ICMS-SP)</div>
+        <div class="ri-value ri-green">${fmt(valorEst)}</div>
+      </div>
+      <div class="result-item">
+        <div class="ri-label">Municipal (ISS)</div>
+        <div class="ri-value ri-orange">${fmt(valorMun)}</div>
+      </div>
+      <div class="result-item">
+        <div class="ri-label">Total Impostos</div>
+        <div class="ri-value ri-red">${fmt(totalImp)}</div>
+      </div>
+    </div>
+    <div class="result-breakdown">
+      <strong style="color:var(--accent)">Carga Tributária IBPT-SP:</strong>
+      Fed ${fmtP(prod.fed)} + Est ${fmtP(prod.est)} + Mun ${fmtP(prod.mun)} =
+      <span>${fmtP(totalIbpt)}</span> sobre o preço base &nbsp;|&nbsp;
+      CEST: <span>${prod.cest || '—'}</span> &nbsp;|&nbsp;
+      <strong style="color:var(--text)">Preço final sugerido: <span style="color:var(--accent);font-size:15px">${fmt(precoFinal)}</span></strong>
+    </div>
+  `;
+  resDiv.style.display = 'block';
+}
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+renderTabela(produtos);
+popularSelect();
+</script>
+</body>
+</html>
